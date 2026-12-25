@@ -143,7 +143,14 @@ import {getAuth,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,
 import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ---------- Firebase ---------- */
-const firebaseConfig={apiKey:"AIzaSyDbZ6toHh4YZvpQloFnBlxuJDcqlYYIOVM",authDomain:"html-games-a28a3.firebaseapp.com",projectId:"html-games-a28a3",storageBucket:"html-games-a28a3.firebasestorage.app",messagingSenderId:"227258648181",appId:"1:227258648181:web:af7a869f31fb38a4c39a3c"};
+const firebaseConfig = {
+  apiKey: "AIzaSyDbZ6toHh4YZvpQioFnBlxuJDcqlYYIOVM",
+  authDomain: "html-games-a28a3.firebaseapp.com",
+  projectId: "html-games-a28a3",
+  storageBucket: "html-games-a28a3.firebasestorage.app",
+  messagingSenderId: "227258648181",
+  appId: "1:227258648181:web:af7a069f31fb38a4c39a3c"
+};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const GID='race';
 
