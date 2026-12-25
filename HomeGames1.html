@@ -3,7 +3,7 @@
 <title>Race</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf3ff;--panel:#fff;--live:#fff4c2;--ink:#2b1a3d;--s:min(calc((100vw - 40px)/20),calc((100vh - 40px)/12))}
+:root{--bg:#fbf3ff;--panel:#fff;--live:#fff4c2;--ink:#2b1a3d;--w:calc((100vw - 24px)/20);--h:calc((100vh - 24px)/12);--s:min(var(--w),var(--h));--ic:min(calc(var(--w)*3),calc(var(--h)*3.4))}
 body.moon{--bg:#14102b;--panel:#241c45;--ink:#f3ecff;--live:#3a3170}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif}
@@ -28,51 +28,58 @@ h2{margin:0 0 10px;font-size:32px}
 .tile.off{opacity:.5}
 .tile .ic{font-size:44px}
 .tile small{font-size:15px}
-/* board */
-#board{display:grid;grid-template-columns:repeat(20,var(--s));grid-template-rows:repeat(12,var(--s));gap:2px}
-.sq{position:relative;border-radius:6px;padding:1px 3px;font-weight:700;font-size:calc(var(--s)*.24);color:#fff;text-shadow:0 1px 2px #0006;display:flex;flex-wrap:wrap;align-content:flex-end;gap:1px}
+/* board: full screen, 20 x 12 ring of 60 squares */
+#board{display:grid;grid-template-columns:repeat(20,var(--w));grid-template-rows:repeat(12,var(--h));gap:2px;width:100vw;height:100vh;padding:6px 0 0 0;margin:0}
+.sq{position:relative;border-radius:6px;padding:1px 3px;font-weight:700;font-size:calc(var(--s)*.26);color:#fff;text-shadow:0 1px 2px #0006;display:flex;flex-wrap:wrap;align-content:flex-end;gap:1px}
 .sq b{position:absolute;left:4px;top:0}
-.sq i{position:absolute;right:2px;top:-1px;font-style:normal;font-size:calc(var(--s)*.34);text-shadow:none;color:var(--ink)}
+.sq i{position:absolute;right:2px;top:-1px;font-style:normal;font-size:calc(var(--s)*.36);text-shadow:none;color:var(--ink)}
 .sq i.q{color:#fff;text-shadow:0 1px 2px #0008}
 .sq i.t{color:#cfe6ff;text-shadow:0 1px 2px #0008}
-.sqic{position:absolute;left:2px;top:2px;width:calc(var(--s)*.42);height:calc(var(--s)*.42)}
+.sqic{position:absolute;left:2px;top:2px;width:calc(var(--s)*.45);height:calc(var(--s)*.45)}
 .pc{font-size:calc(var(--s)*.5);line-height:1;text-shadow:0 0 2px #fff,0 0 2px #fff,0 2px 3px #0008;display:inline-block}
 .pc.hop{animation:hop .75s ease-in-out}
 @keyframes hop{40%{transform:translateY(-35%) scale(1.25)}}
-#mid{grid-area:2/2/12/20;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--s)*.15);padding:calc(var(--s)*.2) calc(var(--s)*.3);min-width:0;min-height:0}
-#top{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tray{display:flex;align-items:center;justify-content:space-between;gap:8px;border:3px solid;border-radius:14px;background:var(--panel);padding:4px 10px;font-size:calc(var(--s)*.38)}
+/* middle area inside the ring */
+#mid{grid-area:2/2/12/20;display:flex;flex-direction:column;gap:calc(var(--h)*.25);padding:calc(var(--h)*.2) calc(var(--w)*.4);min-width:0;min-height:0}
+#top{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:calc(var(--h)*3.4);flex:0 0 auto}
+.tray{display:flex;align-items:center;justify-content:space-between;gap:8px;border:3px solid;border-radius:14px;background:var(--panel);padding:6px 12px;font-size:calc(var(--s)*.38);height:100%;min-height:0}
 .tray.live{background:var(--live)}
-.inf{font-size:calc(var(--s)*.36);line-height:1.2}
-.dz{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--s)*.34)}
-.dz button{font-size:calc(var(--s)*.36);padding:2px 10px}
-#msg{text-align:center;font-weight:700;font-size:calc(var(--s)*.42);min-height:1.2em}
-#bottom{flex:1;display:flex;justify-content:space-evenly;align-items:center;min-height:0}
-.col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--s)*.2)}
-.lb{font-size:calc(var(--s)*.4);font-weight:700;padding:0 6px 2px;border-bottom:4px solid;color:var(--ink);white-space:nowrap}
-.wh{position:relative;width:calc(var(--s)*2.8);height:calc(var(--s)*2.8);border-radius:50%;border:3px solid var(--ink);padding:0;background:none;cursor:default}
+.inf{font-size:calc(var(--s)*.36);line-height:1.25;flex:1}
+/* dice slot has a fixed height, so the layout never jumps */
+.dz{height:calc(var(--h)*2.4);width:calc(var(--s)*4.5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(var(--s)*.34);gap:2px;flex:0 0 auto}
+.dz button{font-size:calc(var(--s)*.34);padding:2px 10px}
+#msg{text-align:center;font-weight:700;font-size:calc(var(--s)*.42);height:calc(var(--h)*.9);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+/* bottom row: 5 equal items */
+#bottom{flex:1;display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;align-items:center;min-height:0}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:calc(var(--h)*.15);height:100%;width:100%}
+.lb{font-size:calc(var(--s)*.36);font-weight:700;padding:0 6px 2px;border-bottom:4px solid;color:var(--ink);white-space:nowrap;height:calc(var(--h)*.9);display:flex;align-items:flex-end}
+.cnt{font-size:calc(var(--s)*.3);font-weight:700;color:var(--ink);height:calc(var(--h)*.6);display:flex;align-items:center}
+.slot{width:var(--ic);height:var(--ic);position:relative;display:grid;place-items:center}
+/* wheels */
+.wh{position:relative;width:var(--ic);height:var(--ic);border-radius:50%;border:3px solid var(--ink);padding:0;background:none;cursor:default}
 .wd{width:100%;height:100%;border-radius:50%;transition:transform 3.5s cubic-bezier(.12,.6,.1,1)}
-.hub{position:absolute;left:50%;top:50%;width:calc(var(--s)*.9);height:calc(var(--s)*.9);margin:calc(var(--s)*-.45) 0 0 calc(var(--s)*-.45);border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:calc(var(--s)*.5);color:#2b1a3d}
+.hub{position:absolute;left:50%;top:50%;width:calc(var(--ic)*.3);height:calc(var(--ic)*.3);margin:calc(var(--ic)*-.15) 0 0 calc(var(--ic)*-.15);border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:calc(var(--ic)*.14);color:#2b1a3d}
 .ptr{position:absolute;left:50%;top:-14px;margin-left:-9px;border:9px solid transparent;border-top:18px solid var(--ink);border-bottom:0}
 .wh.ready{cursor:pointer;outline:5px solid #ffe066;animation:pl .8s infinite alternate}
 @keyframes pl{to{transform:scale(1.06)}}
-.stk{position:relative;width:calc(var(--s)*2.4);height:calc(var(--s)*3.2);background:none;border:0;padding:0;cursor:default;font-family:inherit}
-.stk i{position:absolute;width:calc(var(--s)*2.1);height:calc(var(--s)*2.9);border-radius:10px;background:var(--c);border:3px solid #fff;box-shadow:0 1px 3px #0007}
-.stk u{position:absolute;left:0;top:0;width:calc(var(--s)*2.1);height:calc(var(--s)*2.9);display:grid;place-items:center;font-size:calc(var(--s)*1.2);color:#fff;text-decoration:none;font-weight:700}
-.stk small{position:absolute;left:0;bottom:-2px;font-size:calc(var(--s)*.3);font-weight:700;color:var(--ink)}
+/* card stacks, same footprint as wheels */
+.stk{position:relative;width:var(--ic);height:var(--ic);background:none;border:0;padding:0;cursor:default;font-family:inherit}
+.stk i{position:absolute;width:calc(var(--ic)*.7);height:calc(var(--ic)*.95);border-radius:10px;background:var(--c);border:3px solid #fff;box-shadow:0 1px 3px #0007}
+.stk u{position:absolute;left:0;top:0;width:calc(var(--ic)*.7);height:calc(var(--ic)*.95);display:grid;place-items:center;font-size:calc(var(--ic)*.3);color:#fff;text-decoration:none;font-weight:700}
 .stk.ready{cursor:pointer;outline:5px solid #ffe066;outline-offset:4px;animation:pl .8s infinite alternate;border-radius:12px}
-#bank,#jail{position:relative;width:calc(var(--s)*3.2);height:calc(var(--s)*4.2);border-radius:14px;border:3px solid;overflow:hidden;display:flex;align-items:center;justify-content:center}
+/* bank and jail, same footprint */
+.bj{width:var(--ic);height:var(--ic);border-radius:14px;border:3px solid;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
 #bank{background:#e6f2e8;border-color:#3b8a4a}
 #jail{background:#f1f2f7;border-color:#4a4458}
-#bank svg,#jail svg{width:92%;height:auto;display:block}
+.bj svg{width:92%;height:auto;display:block}
 #jt{position:absolute;left:0;right:0;bottom:12%;display:flex;justify-content:center;gap:4px}
-/* dice */
-.sc{perspective:500px;width:calc(var(--s)*1.5);height:calc(var(--s)*1.5);margin:2px}
+/* wooden dice, shiny round edges, numbers 1 to 6 */
+.sc{perspective:500px;width:calc(var(--s)*1.3);height:calc(var(--s)*1.3);margin:2px}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d}
-.cube div{position:absolute;inset:0;background:#fff;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:calc(var(--s)*.9);font-weight:700;color:#2b1a3d}
-.f1{transform:translateZ(calc(var(--s)*.75))}.f6{transform:rotateY(180deg) translateZ(calc(var(--s)*.75))}
-.f2{transform:rotateY(90deg) translateZ(calc(var(--s)*.75))}.f5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.75))}
-.f3{transform:rotateX(90deg) translateZ(calc(var(--s)*.75))}.f4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.75))}
+.cube div{position:absolute;inset:0;background:#8b5a2b;border:2px solid #5c3a1a;border-radius:14px;box-shadow:inset 0 0 0 3px #b07a45;display:grid;place-items:center;font-size:calc(var(--s)*.7);font-weight:700;color:#fff;text-shadow:0 1px 2px #3d2410}
+.f1{transform:translateZ(calc(var(--s)*.65))}.f6{transform:rotateY(180deg) translateZ(calc(var(--s)*.65))}
+.f2{transform:rotateY(90deg) translateZ(calc(var(--s)*.65))}.f5{transform:rotateY(-90deg) translateZ(calc(var(--s)*.65))}
+.f3{transform:rotateX(90deg) translateZ(calc(var(--s)*.65))}.f4{transform:rotateX(-90deg) translateZ(calc(var(--s)*.65))}
 /* overlay */
 #ov{position:fixed;inset:0;background:#2b1a3dcc;display:grid;place-items:center;z-index:5}
 #box{background:var(--panel);color:var(--ink);border-radius:20px;padding:22px 28px;max-width:min(92vw,520px);text-align:center;font-size:20px}
@@ -123,13 +130,20 @@ h2{margin:0 0 10px;font-size:32px}
       <div id="msg"></div>
       <div id="bottom">
         <div class="col" id="cp"><b class="lb" style="border-color:#d6336c">MYSTERY CARDS</b>
-          <button class="wh" id="wp" aria-label="Pink wheel"><div class="wd" id="dp"></div><b class="hub" style="color:#d6336c">?</b><i class="ptr"></i></button></div>
+          <div class="slot"><button class="wh" id="wp" aria-label="Pink wheel"><div class="wd" id="dp"></div><b class="hub" style="color:#d6336c">?</b><i class="ptr"></i></button></div>
+          <div class="cnt" id="cnt-p"></div></div>
         <div class="col" id="cy"><b class="lb" style="border-color:#f2c418">JAIL CARDS</b>
-          <button class="wh" id="wy" aria-label="Yellow wheel"><div class="wd" id="dy"></div><b class="hub">○</b><i class="ptr"></i></button></div>
+          <div class="slot"><button class="wh" id="wy" aria-label="Yellow wheel"><div class="wd" id="dy"></div><b class="hub">○</b><i class="ptr"></i></button></div>
+          <div class="cnt" id="cnt-y"></div></div>
         <div class="col" id="cb"><b class="lb" style="border-color:#1c6cc0">JOB CARDS</b>
-          <button class="wh" id="wb" aria-label="Blue wheel"><div class="wd" id="db"></div><b class="hub" style="color:#1c6cc0">△</b><i class="ptr"></i></button></div>
-        <div id="bank"><svg viewBox="0 0 160 150" role="img" aria-label="Bank building"><polygon points="80,18 20,52 140,52" fill="#4f7a5a"/><rect x="20" y="52" width="120" height="8" fill="#3b5f45"/><circle cx="80" cy="38" r="10" fill="#fff" stroke="#2d6a3a" stroke-width="2"/><text x="80" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#2d6a3a">$</text><line x1="80" y1="18" x2="80" y2="5" stroke="#2b1a3d" stroke-width="2"/><polygon points="80,5 98,10 80,15" fill="#d6336c"/><rect x="30" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="52" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="94" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="116" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="69" y="86" width="22" height="32" rx="2" fill="#3b5f45"/><rect x="15" y="118" width="130" height="8" fill="#d8d3c2"/><rect x="8" y="126" width="144" height="10" fill="#c4beaa"/><text x="80" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#2d6a3a">BANK</text></svg></div>
-        <div id="jail"><svg viewBox="0 0 160 150" role="img" aria-label="Jail building"><rect x="0" y="132" width="160" height="18" fill="#dcdde6"/><rect x="24" y="52" width="112" height="80" fill="#8d869c"/><rect x="20" y="46" width="120" height="8" fill="#4a4458"/><rect x="6" y="34" width="34" height="98" fill="#6b6478"/><rect x="120" y="34" width="34" height="98" fill="#6b6478"/><rect x="2" y="28" width="42" height="8" fill="#4a4458"/><rect x="116" y="28" width="42" height="8" fill="#4a4458"/><rect x="16" y="56" width="14" height="22" fill="#1d1a26"/><rect x="130" y="56" width="14" height="22" fill="#1d1a26"/><path d="M20 56V78M25 56V78M135 56V78M140 56V78" stroke="#b8b2c6" stroke-width="2"/><line x1="137" y1="28" x2="137" y2="12" stroke="#2b1a3d" stroke-width="2"/><polygon points="137,12 153,16 137,20" fill="#d6336c"/><rect x="52" y="62" width="56" height="18" rx="3" fill="#f2c418"/><text x="80" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1a3d">JAIL</text><rect x="64" y="92" width="32" height="40" rx="4" fill="#1d1a26"/><path d="M72 92V132M80 92V132M88 92V132" stroke="#b8b2c6" stroke-width="3"/><path d="M75 109v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#8d869c" stroke-width="2"/><rect x="73" y="109" width="14" height="10" rx="2" fill="#c9a227"/></svg><div id="jt"></div></div>
+          <div class="slot"><button class="wh" id="wb" aria-label="Blue wheel"><div class="wd" id="db"></div><b class="hub" style="color:#1c6cc0">△</b><i class="ptr"></i></button></div>
+          <div class="cnt" id="cnt-b"></div></div>
+        <div class="col"><b class="lb" style="border-color:#3b8a4a">BANK</b>
+          <div class="slot bj" id="bank"><svg viewBox="0 0 160 150" role="img" aria-label="Bank building"><polygon points="80,18 20,52 140,52" fill="#4f7a5a"/><rect x="20" y="52" width="120" height="8" fill="#3b5f45"/><circle cx="80" cy="38" r="10" fill="#fff" stroke="#2d6a3a" stroke-width="2"/><text x="80" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#2d6a3a">$</text><line x1="80" y1="18" x2="80" y2="5" stroke="#2b1a3d" stroke-width="2"/><polygon points="80,5 98,10 80,15" fill="#d6336c"/><rect x="30" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="52" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="94" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="116" y="62" width="14" height="56" fill="#f4f1e6" stroke="#9aa89e"/><rect x="69" y="86" width="22" height="32" rx="2" fill="#3b5f45"/><rect x="15" y="118" width="130" height="8" fill="#d8d3c2"/><rect x="8" y="126" width="144" height="10" fill="#c4beaa"/></svg></div>
+          <div class="cnt"></div></div>
+        <div class="col"><b class="lb" style="border-color:#4a4458">JAIL</b>
+          <div class="slot bj" id="jail"><svg viewBox="0 0 160 150" role="img" aria-label="Jail building"><rect x="0" y="132" width="160" height="18" fill="#dcdde6"/><rect x="24" y="52" width="112" height="80" fill="#8d869c"/><rect x="20" y="46" width="120" height="8" fill="#4a4458"/><rect x="6" y="34" width="34" height="98" fill="#6b6478"/><rect x="120" y="34" width="34" height="98" fill="#6b6478"/><rect x="2" y="28" width="42" height="8" fill="#4a4458"/><rect x="116" y="28" width="42" height="8" fill="#4a4458"/><rect x="16" y="56" width="14" height="22" fill="#1d1a26"/><rect x="130" y="56" width="14" height="22" fill="#1d1a26"/><path d="M20 56V78M25 56V78M135 56V78M140 56V78" stroke="#b8b2c6" stroke-width="2"/><line x1="137" y1="28" x2="137" y2="12" stroke="#2b1a3d" stroke-width="2"/><polygon points="137,12 153,16 137,20" fill="#d6336c"/><rect x="52" y="62" width="56" height="18" rx="3" fill="#f2c418"/><text x="80" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1a3d">JAIL</text><rect x="64" y="92" width="32" height="40" rx="4" fill="#1d1a26"/><path d="M72 92V132M80 92V132M88 92V132" stroke="#b8b2c6" stroke-width="3"/><path d="M75 109v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#8d869c" stroke-width="2"/><rect x="73" y="109" width="14" height="10" rx="2" fill="#c9a227"/></svg><div id="jt"></div></div>
+          <div class="cnt"></div></div>
       </div>
     </div>
   </div>
@@ -143,14 +157,7 @@ import {getAuth,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,
 import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ---------- Firebase ---------- */
-const firebaseConfig = {
-  apiKey: "AIzaSyDbZ6toHh4YZvpQioFnBlxuJDcqlYYIOVM",
-  authDomain: "html-games-a28a3.firebaseapp.com",
-  projectId: "html-games-a28a3",
-  storageBucket: "html-games-a28a3.firebasestorage.app",
-  messagingSenderId: "227258648181",
-  appId: "1:227258648181:web:af7a069f31fb38a4c39a3c"
-};
+const firebaseConfig={apiKey:"AIzaSyDbZ6toHh4YZvpQloFnBlxuJDcqlYYIOVM",authDomain:"html-games-a28a3.firebaseapp.com",projectId:"html-games-a28a3",storageBucket:"html-games-a28a3.firebasestorage.app",messagingSenderId:"227258648181",appId:"1:227258648181:web:af7a869f31fb38a4c39a3c"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const GID='race';
 
@@ -170,7 +177,7 @@ const END=60;
 const Q=[4,12,17,24,35,41,46,55],T=[6,15,22,29,38,44,52,58],J=[9,27,40,49];
 const GR=['#e8588a,#f6a4a0','#a97bdc,#f0b8e0','#4a6fd0,#9d8ce8','#e8923c,#f2c94c','#6a4fd0,#3f9bd6'];
 const COL={p:'#f7a8c8',y:'#ffe27a',b:'#8cc0f5'},CN={p:'pink',y:'yellow',b:'blue'},TC=['#e03131','#0b8f7a'];
-const CH={p:'#d6336c',y:'#f2c418',b:'#1c6cc0'},SY={p:'?',y:'○',b:'△'},LB={p:'MYSTERY CARDS',y:'JAIL CARDS',b:'JOB CARDS'};
+const CH={p:'#d6336c',y:'#f2c418',b:'#1c6cc0'},SY={p:'?',y:'○',b:'△'};
 const WC={p:['#d6336c','#f7a8c8'],y:['#f2c418','#ffe27a'],b:['#1c6cc0','#8cc0f5']};
 const PC=['♟','♞','♜','♚','♛','♝'].map(x=>x+'\uFE0E');
 const PINK=[['wyr','Would you rather?','Go to jail or go back 6 spaces'],['tele','Secret teleport!','You can swap places with the other player!'],['lucky','Lucky pick!','You earned an extra dice roll. Use it any time you want!'],['bad','Bad luck!','Your next roll sends you backward.'],['try','Try to roll!','Try to get a 6 in 2 chances to earn an extra dice roll.'],['hope','Hope you have good luck!','You lost 1 of your turns!'],['sroll','Secret roll!','Let someone else choose how many spaces you go back (1 to 3).'],['good','Good luck!','You must get a 6 on the dice to choose how many spaces you go (1 to 3).']];
@@ -210,7 +217,7 @@ function die(t,w){return new Promise(res=>{const n=1+Math.random()*6|0,tz=$('#tr
   for(const q of[0,1])if(S.jail[q]&&S.jail[q].id=='race'&&n==6){rb('y',S.jail[q]);S.jail[q]=null;say(nm(q)+' escaped from jail!')}
   idle();res(n)}})}
 const rb=(c,k)=>{if(S.mode=='stack'){S.d[c].push(k);stk(c)}};
-function stk(c){const b=$('#k'+c),n=S.d[c].length;b.innerHTML=S.d[c].map((_,i)=>`<i style="left:${(n-1-i)*4}px;top:${(n-1-i)*4}px"></i>`).join('')+`<u>${SY[c]}</u><small>${n} cards</small>`}
+function stk(c){const b=$('#k'+c),n=S.d[c].length;b.innerHTML=S.d[c].map((_,i)=>`<i style="left:${(n-1-i)*4}px;top:${(n-1-i)*4}px"></i>`).join('')+`<u>${SY[c]}</u>`;const cnt=$('#cnt-'+c);if(cnt)cnt.textContent=n+' cards'}
 function drawS(c){const b=$('#k'+c);b.classList.add('ready');say('Tap the '+CN[c]+' stack to draw!');
  return new Promise(r=>{b.onclick=async()=>{if(!b.classList.contains('ready'))return;b.classList.remove('ready');b.onclick=null;const card=S.d[c].shift();stk(c);
   await ask(card.t,card.x,['Use it'],COL[c]);if(c!='y'&&!(c=='b'&&card.id=='law'))rb(c,card);stk(c);r(card)}})}
@@ -219,7 +226,7 @@ function draw(c){if(S.mode=='stack')return drawS(c);const e=$('#d'+c),w=e.parent
   const k=Math.random()*n|0,a=360/n,cen=(k+.5)*a+(Math.random()-.5)*a*.6,cur=S.rot[c],t=cur+1800+(((-cen-cur)%360)+360)%360;
   e.style.transform=`rotate(${t}deg)`;S.rot[c]=t;say('Spinning...');await wait(3700);const card=S.d[c][k];await ask(card.t,card.x,['Use it'],COL[c]);r(card)}})}
 function pay(p,n){S.mo[p]=Math.max(0,S.mo[p]-n);render()}
-function vis(){document.querySelectorAll('.wh').forEach(e=>e.hidden=S.mode=='stack');document.querySelectorAll('.stk').forEach(e=>e.hidden=S.mode!='stack')}
+function vis(){document.querySelectorAll('.wh').forEach(e=>e.hidden=S.mode=='stack');document.querySelectorAll('.stk').forEach(e=>e.hidden=S.mode!='stack');['p','y','b'].forEach(c=>{const x=$('#cnt-'+c);if(x)x.style.visibility=S.mode=='stack'?'visible':'hidden'})}
 function paintWheels(){for(const c in WC){const n=S.d[c].length,a=360/n;$('#d'+c).style.background='conic-gradient('+Array.from({length:n},(_,i)=>`${i==n-1&&n%2?'#fff':WC[c][i%2]} ${i*a}deg ${(i+1)*a}deg`).join(',')+')'}}
 
 /* ---------- Board drawing (60 squares, 20 x 12 ring) ---------- */
@@ -319,7 +326,7 @@ $('#page-setup').onclick=e=>{const pb=e.target.closest('.pb'),mb=e.target.closes
  if(e.target.id=='startg')startGame()};
 
 /* Stack buttons (created once, painted on game start) */
-for(const c of 'pyb'){const b=document.createElement('button');b.className='stk';b.id='k'+c;b.hidden=true;b.style.setProperty('--c',CH[c]);b.setAttribute('aria-label',CN[c]+' card stack');$('#c'+c).append(b)}
+for(const c of 'pyb'){const b=document.createElement('button');b.className='stk';b.id='k'+c;b.hidden=true;b.style.setProperty('--c',CH[c]);b.setAttribute('aria-label',CN[c]+' card stack');$('#c'+c).querySelector('.slot')?.append(b)||$('#c'+c).append(b)}
 document.title='Race';
 
 /* ---------- Sign-in flow ---------- */
