@@ -325,7 +325,7 @@ function goHome(){hide();refreshHome()}
 
 /* ---------- Events ---------- */
 $('#sendlink').onclick=async()=>{const e=$('#email').value.trim();if(!e){$('#lmsg').textContent='Please type your email.';return}
- try{await CloudSave.sendLink(e);$('#lmsg').textContent='Link sent! Open it in this same browser on this iPad.'}catch(err){$('#lmsg').textContent='Could not send: '+err.message}};
+ try{await CloudSave.sendLink(e);$('#lmsg').textContent='Link sent! Open it in this same browser on this iPad.'}catch(err){$('#lmsg').textContent='Could not send: '+err.message+' | '+location.origin+location.pathname}};
 $('#page-setup').onclick=e=>{const pb=e.target.closest('.pb'),mb=e.target.closest('.mb');
  if(pb){setup.pc[+pb.dataset.p]=PC[+pb.dataset.i];buildPieces();return}
  if(mb){if(mb.dataset.t){setup.theme=mb.dataset.t;document.body.classList.toggle('moon',setup.theme=='moon')}if(mb.dataset.m)setup.mode=mb.dataset.m;mb.parentElement.querySelectorAll('.mb').forEach(x=>x.classList.toggle('sel',x==mb));return}
